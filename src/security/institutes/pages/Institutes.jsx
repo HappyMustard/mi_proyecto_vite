@@ -20,7 +20,7 @@ const Institutes = () => {
 
             <InstitutesNavTab
                 setCurrentRowInInstitutesTab={setCurrentRowInInstitutesTab}
-                setCurrentTabInPrincipalTab={setCurrentTabInPrincipalTab}
+                setCurrentNameTabInPrincipalTab={setCurrentTabInPrincipalTab}
             />
 
             {/* FIC: si en el tap principal esta seleccionado es el tab de INSTITUTOS

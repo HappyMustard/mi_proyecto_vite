@@ -12,23 +12,66 @@ import Button from '@mui/material/Button';
 import Tooltip from '@mui/material/Tooltip';
 import MenuItem from '@mui/material/MenuItem';
 import AdbIcon from '@mui/icons-material/Adb';
-const pages = ['Carreras', 'Grupos', 'Demo'];
+import { useState, useEffect } from 'react';
+import { useNavigate } from "react-router-dom";
+
+const pages = ['Carreras', 'Grupos'];
 const settings = ['Profile', 'Account', 'Dashboard', 'Logout'];
+
 function ResponsiveAppBar() {
-  const [anchorElNav, setAnchorElNav] = React.useState(null);
-  const [anchorElUser, setAnchorElUser] = React.useState(null);
+  const [anchorElNav, setAnchorElNav] = useState(null);
+  const [anchorElUser, setAnchorElUser] = useState(null);
+
   const handleOpenNavMenu = (event) => {
     setAnchorElNav(event.currentTarget);
   };
+
   const handleOpenUserMenu = (event) => {
     setAnchorElUser(event.currentTarget);
   };
-  const handleCloseNavMenu = () => {
+
+  //+++++++++++++++++++++++++++++++++
+  //FIC: le agregamos el objeto e que se
+  //envia al hacer click en opcion del menu.
+  const handleCloseNavMenu = (e) => {
+    console.log(e.target.innerText);
+    //FIC: llamar funcion enviando e
+    handleClickNavMenu(e);
     setAnchorElNav(null);
   };
+
   const handleCloseUserMenu = () => {
     setAnchorElUser(null);
   };
+
+  //+++++++++++++++++++++++++++++++++++++++++++++++
+  //FIC: Guardar el Estado de la Pagina Actual
+  const [myPages, setMyPages] = useState("");
+  //FIC: Clonar el objeto de navegacion (history).
+  const navigate = useNavigate();
+  //FIC: Actualizar el estado del useState de Paginas.
+  //cambiamos la opcion clickeada a mayusculas.
+  function handleClickNavMenu(e){
+    //console.log(e.target.innerText.toUpperCase());
+    setMyPages(e.target.innerText.toUpperCase());
+  }
+
+  //FIC: useEffect
+  useEffect(() => {
+    switch (myPages) {
+      case "":
+        navigate("/");
+        //console.log("entro a home");
+        break;
+      case "CARRERAS":
+        navigate("/courses");
+        break;
+      case "GRUPOS":
+        navigate("/groups");
+        break;
+    }
+  }, [myPages]);
+  //-----------------------------------------------
   return (
     <AppBar position="static">
       <Container maxWidth="xl">
@@ -120,7 +163,7 @@ function ResponsiveAppBar() {
           <Box sx={{ flexGrow: 0 }}>
             <Tooltip title="Open settings">
               <IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>
-                <Avatar alt="Remy Sharp" src="/static/images/avatar/2.jpg" />
+                <Avatar alt="User" src="/files/images/userDefault.svg" />
               </IconButton>
             </Tooltip>
             <Menu
