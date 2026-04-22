@@ -18,6 +18,7 @@ export default function AppAllModules() {
 		});
 	}, []);
 
+	
 	return (
 		<>
 			<div id='div-app'>
