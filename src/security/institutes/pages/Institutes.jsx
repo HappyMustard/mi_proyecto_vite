@@ -2,6 +2,7 @@ import { Box } from "@mui/material";
 import { useState } from "react";
 import InstitutesNavTab from "../components/tabs/InstitutesNavTab";
 import InstitutesTab from "../components/tabs/InstitutesTab";
+import BusinessTab from "../components/tabs/BusinessTab";
 
 const Institutes = () => {
 
@@ -20,7 +21,6 @@ const Institutes = () => {
             <InstitutesNavTab
                 setCurrentRowInInstitutesTab={setCurrentRowInInstitutesTab}
                 setCurrentTabInPrincipalTab={setCurrentTabInPrincipalTab}
-                setBusinessTabInPrincipalTabIsSelected={setBusinessTabInPrincipalTabIsSelected}
             />
 
             {/* FIC: si en el tap principal esta seleccionado es el tab de INSTITUTOS

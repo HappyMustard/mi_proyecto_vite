@@ -1,6 +1,7 @@
-import axios from 'axios';
+import InstitutesData from '../../../../db/security/json/institutes/InstitutesData';
+
 export async function getInstitutesAll() {
-	let result = await axios.get(`${import.meta.env.VITE_REST_API_SECURITY_EDUCATION}/institutos`);
-	console.log('<<AXIOS-INSTITUTOS>>: ', result.data);
-	return result.data;
+	// Usar datos locales en lugar de hacer peticiones al servidor
+	console.log('<<INSTITUTES-DATA>>: ', InstitutesData);
+	return InstitutesData;
 }

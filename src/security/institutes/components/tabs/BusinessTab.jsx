@@ -4,9 +4,9 @@ import { useState } from "react";
 import BusinessNavTab from "./BusinessNavTab";
 import InfoAdTab from "./InfoAdTab";
 import FilesTab from "./FilesTab";
-import PhonsTab from "./PhonsTab";
+import PhonesTab from "./PhonesTab";
 import AddressesTab from "./AddressesTab";
-import WebAddressesTab from "./WebAddressesTab";
+import WebAdressesTab from "./WebAdressesTab";
 
 export default function BusinessTab() {
    
@@ -31,8 +31,8 @@ export default function BusinessTab() {
             
             {currentNameTabInBusinessTab == "INFO ADICIONAL" && <InfoAdTab />}
             {currentNameTabInBusinessTab == "ARCHIVOS" && <FilesTab />}
-            {currentNameTabInBusinessTab == "TELEFONOS" && <PhonsTab />}
-            {currentNameTabInBusinessTab == "DIR WEBS" && <WebAddressesTab />}
+            {currentNameTabInBusinessTab == "TELEFONOS" && <PhonesTab />}
+            {currentNameTabInBusinessTab == "DIR WEBS" && <WebAdressesTab />}
             {currentNameTabInBusinessTab == "DOMICILIOS" && <AddressesTab />}
 
       </Box>
