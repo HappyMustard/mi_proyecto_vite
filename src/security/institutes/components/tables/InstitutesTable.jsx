@@ -3,9 +3,6 @@
 import { MaterialReactTable } from 'material-react-table';
 import { Box } from "@mui/material";
 
-//FIC: DB
-import InstitutesStaticData from '../../../../../db/security/json/institutes/InstitutesData';
-
 //FIC: Columns Table Definition.
 const InstitutesColumns = [
     {
@@ -46,13 +43,13 @@ const InstitutesColumns = [
   ];
  
  //FIC: Table - FrontEnd.
-  const InstitutesTable = () => {
+  const InstitutesTable = ({ data = [] }) => {
     return (
         <Box>
           <Box>
             <MaterialReactTable
              columns={InstitutesColumns}
-             data={InstitutesStaticData}
+             data={data}
               
             />
           </Box>
