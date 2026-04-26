@@ -8,9 +8,7 @@ import { useDispatch } from "react-redux";
 import { useEffect } from "react";
 
 export default function AppAllModules() {
-	//FIC: objeto para heredar clase de dispath de redux.
 	const dispatch = useDispatch();
-	//FIC: para que solo entre la primera vez a cargar la data.
 	useEffect(() => {
 		dispatch(GET_DATA_START()).then(() => {
 			//setLoading(false);

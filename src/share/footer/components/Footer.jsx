@@ -4,10 +4,7 @@ export default function Footer() {
       <div>
         <center>
           <span >
-            © 2023 Instituto Tecnologico de Tepic <br />
-            <a>
-                Dr.FIC. 
-            </a>
+            © 2026 Instituto Tecnologico de Tepic <br />
           </span>
         </center>
       </div>

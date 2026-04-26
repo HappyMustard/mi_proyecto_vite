@@ -1,6 +1,5 @@
 import { Box } from "@mui/material";
 import { useState } from "react";
-//FIC:
 import BusinessNavTab from "./BusinessNavTab";
 import InfoAdTab from "./InfoAdTab";
 import FilesTab from "./FilesTab";
@@ -10,10 +9,7 @@ import WebAdressesTab from "./WebAdressesTab";
 
 export default function BusinessTab() {
    
-   //FIC: indicamos que al iniciar no hay ningun Instituto seleccionado. 
-   const [currentRowInBusinessTab, setCurrentRowInBusinessTab] = useState(1);    
-   
-   //FIC: indicamos que el estado inicial del tab page principal por default sera INSTITUTOS. 
+   const [currentRowInBusinessTab, setCurrentRowInBusinessTab] = useState(1);
    const [currentNameTabInBusinessTab, setCurrentNameTabInBusinessTab] = useState("NEGOCIOS");
    
    return ( 

@@ -7,7 +7,6 @@ const BusinessNavTab = ({ currentRowInBusinessTab, setCurrentNameTabInBusinessTa
 	
 	const [currenTabIndex, setCurrentTabIndex] = useState(0);
 
-	//FIC: Evento Change
 	const handleChange = (e) => {
 		setCurrentNameTabInBusinessTab(e.target.innerText.toUpperCase());
 		switch (e.target.innerText.toUpperCase()) {

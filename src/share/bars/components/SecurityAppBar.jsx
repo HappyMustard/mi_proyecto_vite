@@ -11,7 +11,6 @@ import Button from '@mui/material/Button';
 import Tooltip from '@mui/material/Tooltip';
 import MenuItem from '@mui/material/MenuItem';
 import AdbIcon from '@mui/icons-material/Adb';
-//FIC: Add <--- Get submoduls security tables
 import { useState, useEffect } from 'react';
 import { useNavigate } from "react-router-dom";
 const pages = ['Etiquetas', 'Periodos', 'Institutos', 'Usuarios'];
@@ -31,11 +30,8 @@ function ResponsiveAppBar() {
   };
 
   //+++++++++++++++++++++++++++++++++
-  //FIC: le agregamos el objeto e que se
-  //envia al hacer click en opcion del menu.  
   const handleCloseNavMenu = (e) => {
     console.log(e.target.innerText);
-    //FIC: llamar funcion enviando e
     handleClickNavMenu(e);
     setAnchorElNav(null);
   };
@@ -45,18 +41,13 @@ function ResponsiveAppBar() {
   };
 
     //+++++++++++++++++++++++++++++++++++++++++++++++
-    //FIC: Guardar el Estado de la Pagina Actual
     const [myPages, setMyPages]= useState("");
-    //FIC: Clonar el objeto de navegacion (history).
     const navigate = useNavigate();
-    //FIC: Actualizar el estado del useState de Paginas.
-    //cambiamos la opcion clickeada a mayusculas.
     function handleClickNavMenu(e){
         //console.log(e.target.innerText.toUpperCase());
         setMyPages(e.target.innerText.toUpperCase());
     }
   
-    //FIC: useEffect
     useEffect(() => {
         switch (myPages) {
             case "":

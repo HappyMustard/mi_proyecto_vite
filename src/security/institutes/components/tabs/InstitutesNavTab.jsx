@@ -1,8 +1,6 @@
 import { Box, Tabs, Tab } from "@mui/material";
 import React, { useState } from "react";
-const InstitutesTabs = ["Institutos", "Negocios"];
-
-//const InstitutesNavTab = ({currentRowInInstitutesTab, setCurrentNameTabInPrincipalTab, setBusinessTabInPrincipalTabIsSelected}) => {
+const InstitutesTabs = ["Institutos"];
 
 const InstitutesNavTab = ({currentRowInInstitutesTab, setCurrentNameTabInPrincipalTab}) => {
     const [currenTabIndex, setCurrentTabIndex] = useState(0);
@@ -10,29 +8,8 @@ const InstitutesNavTab = ({currentRowInInstitutesTab, setCurrentNameTabInPrincip
         
         console.log("entro al handleChange", e.target.innerText.toUpperCase());
         
-        //FIC: actualizar el nombre de la pestaña seleccionada.
         setCurrentNameTabInPrincipalTab(e.target.innerText.toUpperCase());
-        
-        //FIC: cada que realice un click en algun tap page
-        //reiniciamos el valor del tap pase de business a false.
-        //setBusinessTabInPrincipalTabIsSelected(false);
-
-        //FIC: opciones (subdocumentos de la coleccion principal de institutos).
-        switch (e.target.innerText.toUpperCase()) {
-            case "INSTITUTOS":
-                setCurrentTabIndex(0);
-                break;
-            case "NEGOCIOS":
-                setCurrentTabIndex(1);
-                break;
-        }
-
-        //FIC: cambiamos el estado de la tap de business a un true para indicar
-        //que el usuario ya hizo click en esta pestaña y entonces se despliegue el 
-        //BusinessNavTap con los tab pages de este nivel (subdocumento) que contiene 
-        //mas subdocumentos como: negocio, info adicional, archivos, telefonos, etc.
-        //if (e.target.innerText.toUpperCase() == "NEGOCIOS") setBusinessTabInPrincipalTabIsSelected(true);
-
+        setCurrentTabIndex(0);
     };
 
     return (

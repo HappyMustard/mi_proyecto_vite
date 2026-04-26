@@ -1,9 +1,10 @@
 
-//FIC: Material UI
 import { MaterialReactTable } from 'material-react-table';
-import { Box } from "@mui/material";
+import { Box, Button, Tooltip, IconButton } from "@mui/material";
+import EditIcon from '@mui/icons-material/Edit';
+import DeleteIcon from '@mui/icons-material/Delete';
 
-//FIC: Columns Table Definition.
+//Columns Table Definition.
 const InstitutesColumns = [
     {
       accessorKey: "IdInstitutoOK",
@@ -41,16 +42,38 @@ const InstitutesColumns = [
       size: 30, //small column
     },
   ];
- 
- //FIC: Table - FrontEnd.
-  const InstitutesTable = ({ data = [] }) => {
+
+  const InstitutesTable = ({ data = [], onEdit, onDelete }) => {
     return (
         <Box>
           <Box>
             <MaterialReactTable
              columns={InstitutesColumns}
              data={data}
-              
+             enableRowActions
+             positionActionsColumn="last"
+             renderRowActions={({ row }) => (
+               <Box sx={{ display: 'flex', gap: 1 }}>
+                 <Tooltip title="Editar">
+                   <IconButton
+                     color="primary"
+                     size="small"
+                     onClick={() => onEdit && onEdit(row.original)}
+                   >
+                     <EditIcon fontSize="small" />
+                   </IconButton>
+                 </Tooltip>
+                 <Tooltip title="Eliminar">
+                   <IconButton
+                     color="error"
+                     size="small"
+                     onClick={() => onDelete && onDelete(row.original)}
+                   >
+                     <DeleteIcon fontSize="small" />
+                   </IconButton>
+                 </Tooltip>
+               </Box>
+             )}
             />
           </Box>
         </Box>

@@ -18,8 +18,8 @@ export default function AddInstitutoModal({ open, onClose, onInstitutoAdded }) {
     IdInstitutoBK: '',
     DesInstituto: '',
     Alias: '',
-    Matriz: 'S',
-    IdTipoGiroOK: 'IdTipoGiros-IdComercial',
+    Matriz: '',
+    IdTipoGiroOK: '',
     IdInstitutoSupOK: '',
   });
 
